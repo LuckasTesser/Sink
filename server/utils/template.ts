@@ -1,6 +1,8 @@
 import type { Link } from '#shared/schemas/link'
+import type { PixData } from '#shared/utils/pix'
 import { escape } from 'es-toolkit/string'
 import { parseURL } from 'ufo'
+import { createPixPayload } from '#shared/utils/pix'
 
 const CLOAKING_IFRAME_SANDBOX = [
   'allow-scripts',
@@ -169,6 +171,62 @@ export function generateUnsafeWarningHtml(slug: string, targetUrl: string, optio
             </form>
         </div>
     </main>
+</body>
+</html>`
+}
+
+/** Payment page for the receiver's customers. Pix only exists in Brazil, so it is always in Portuguese. */
+export function generatePixHtml(pix: PixData, options: { favicon?: string } = {}): string {
+  const amount = pix.amount
+    ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(pix.amount))
+    : ''
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Pix para ${escape(pix.name)}</title>${buildFaviconTag(options.favicon)}
+    <style>
+      :root{color-scheme:light}
+      *{margin:0;padding:0;box-sizing:border-box}
+      body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#f4f5f5;color:#18181b;padding:1rem;line-height:1.45}
+      main{background:#fff;border:1px solid #e4e4e7;border-radius:1rem;padding:1.75rem 1.5rem;width:100%;max-width:400px}
+      .to{color:#52525b}
+      h1{font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere}
+      .amount{font-size:2.25rem;font-weight:700;margin-top:1rem;font-variant-numeric:tabular-nums}
+      .note{margin-top:.5rem;color:#52525b;overflow-wrap:anywhere}
+      button{width:100%;min-height:3.5rem;margin-top:1.5rem;background:#0b6b5d;color:#fff;border:0;border-radius:.75rem;font-family:inherit;font-size:1.125rem;font-weight:600;line-height:1.2;cursor:pointer}
+      button:focus-visible,textarea:focus-visible{outline:3px solid #0b6b5d;outline-offset:3px}
+      ol{margin:1.5rem 0 0 1.25rem;display:grid;gap:.5rem}
+      textarea{width:100%;margin-top:1.5rem;padding:.75rem;border:1px solid #d4d4d8;border-radius:.5rem;font:.75rem/1.4 ui-monospace,Menlo,Consolas,monospace;color:#3f3f46;resize:none;background:#fafafa}
+      .check{margin-top:1rem;font-size:.875rem;color:#52525b}
+    </style>
+</head>
+<body>
+    <main>
+        <p class="to">Pix para</p>
+        <h1>${escape(pix.name)}</h1>${amount ? `\n        <p class="amount">${escape(amount)}</p>` : ''}${pix.description ? `\n        <p class="note">${escape(pix.description)}</p>` : ''}
+        <button type="button" id="copy">Copiar código Pix</button>
+        <ol>
+            <li>Copie o código.</li>
+            <li>No app do seu banco, escolha <strong>Pix Copia e Cola</strong>.</li>
+            <li>${amount ? 'Cole e confirme o pagamento.' : 'Cole, digite o valor e confirme.'}</li>
+        </ol>
+        <textarea id="code" rows="4" readonly aria-label="Código Pix">${escape(createPixPayload(pix))}</textarea>
+        <p class="check">Antes de pagar, confira no app do banco o nome de quem vai receber.</p>
+    </main>
+    <script>
+      const button = document.getElementById('copy')
+      const code = document.getElementById('code')
+      button.addEventListener('click', async () => {
+        let copied = false
+        try { await navigator.clipboard.writeText(code.value); copied = true }
+        catch { code.select(); code.setSelectionRange(0, code.value.length); copied = document.execCommand('copy') }
+        button.textContent = copied ? 'Copiado! Agora abra seu banco' : 'Segure o código abaixo para copiar'
+        setTimeout(() => { button.textContent = 'Copiar código Pix' }, 5000)
+      })
+    </script>
 </body>
 </html>`
 }

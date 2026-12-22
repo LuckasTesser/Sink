@@ -4,6 +4,8 @@ import { Download, ImagePlus, RotateCcw, TriangleAlert, X } from '@lucide/vue'
 import { useLocalStorage } from '@vueuse/core'
 import QRCodeStyling from 'qr-code-styling'
 import { toast } from 'vue-sonner'
+import { parseTemplateUrl } from '#shared/utils/link-templates'
+import { LINK_TEMPLATE_ICONS } from '@/utils/link-template-icons'
 import {
   createPrintQROptions,
   createQROptions,
@@ -20,8 +22,10 @@ import {
 const props = withDefaults(defineProps<{
   data: string
   image?: string
+  target?: string
 }>(), {
   image: '',
+  target: '',
 })
 
 const PREVIEW_SIZE = 256
@@ -37,6 +41,9 @@ const logo = shallowRef('')
 const siteIcon = shallowRef('')
 const qrCodeEl = useTemplateRef<HTMLElement>('qrCodeEl')
 const logoInput = useTemplateRef<HTMLInputElement>('logoInput')
+const templateIconEl = useTemplateRef<HTMLElement>('templateIconEl')
+const templateLogo = shallowRef('')
+const templateType = computed(() => parseTemplateUrl(props.target).type)
 const readable = computed(() => isQRStyleReadable(style.value))
 
 const colorFields = computed(() => [
@@ -152,6 +159,30 @@ async function pickLogo(event: Event) {
     toast.error(t('links.qr.logo_failed'))
   }
 }
+
+/** Uses the icon of the linked network in the same color as the code. */
+async function applyTemplateIcon() {
+  const icon = templateIconEl.value?.querySelector('svg')?.cloneNode(true) as SVGSVGElement | undefined
+  if (!icon)
+    return
+  icon.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+  icon.setAttribute('width', '512')
+  icon.setAttribute('height', '512')
+  icon.setAttribute('fill', style.value.color)
+  icon.style.color = style.value.color
+  try {
+    templateLogo.value = await toPng(new Blob([icon.outerHTML], { type: 'image/svg+xml' }), LOGO_SIZE)
+    logo.value = templateLogo.value
+  }
+  catch {
+    toast.error(t('links.qr.logo_failed'))
+  }
+}
+
+watch(() => style.value.color, () => {
+  if (logo.value && logo.value === templateLogo.value)
+    void applyTemplateIcon()
+})
 
 onMounted(async () => {
   if (!qrCodeEl.value)
@@ -322,6 +353,12 @@ onMounted(async () => {
           <Button variant="outline" size="sm" @click="logoInput?.click()">
             <ImagePlus aria-hidden="true" />
             {{ $t('links.qr.logo_upload') }}
+          </Button>
+          <Button v-if="templateType !== 'link'" variant="outline" size="sm" @click="applyTemplateIcon">
+            <span ref="templateIconEl" class="contents">
+              <component :is="LINK_TEMPLATE_ICONS[templateType]" aria-hidden="true" />
+            </span>
+            {{ $t('links.qr.logo_template', { name: $t(`links.template.type.${templateType}`) }) }}
           </Button>
           <Button v-if="siteIcon && logo !== siteIcon" variant="outline" size="sm" @click="logo = siteIcon">
             {{ $t('links.qr.logo_site') }}

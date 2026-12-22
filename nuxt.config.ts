@@ -28,6 +28,7 @@ export default defineNuxtConfig({
     homeURL: '',
     cfAccountId: '',
     cfApiToken: '',
+    googlePlacesKey: '', // Optional: enables finding a business by name for review links.
     dataset: 'sink',
     aiModel: '@cf/qwen/qwen3-30b-a3b-fp8',
     aiPrompt: `You are a URL shortening assistant, please shorten the URL provided by the user into a SLUG. The SLUG information should be derived from the URL. Do not make any assumptions beyond the given information. A SLUG is human-readable and should not exceed three words and can be validated using regular expressions {slugRegex} . Only the best one is returned, the format must be JSON reference {"slug": "example-slug"}`,

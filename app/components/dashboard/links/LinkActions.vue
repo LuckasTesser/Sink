@@ -4,6 +4,7 @@ import type { DashboardLink } from '@/types/dashboard-links'
 import { Copy, CopyCheck, Ellipsis, Eraser, Link as LinkIcon, QrCode, SquarePen, UserCog } from '@lucide/vue'
 import { useClipboard, useMediaQuery } from '@vueuse/core'
 import { toast } from 'vue-sonner'
+import { parsePixUrl } from '#shared/utils/pix'
 
 const props = defineProps<{
   link: DashboardLink
@@ -94,7 +95,7 @@ function handleDialogCloseAutoFocus(event: Event) {
       <TooltipTrigger as-child>
         <Button as-child variant="ghost" :size="isDesktop ? 'icon' : 'icon-lg'">
           <a
-            :href="link.url"
+            :href="parsePixUrl(link.url) ? shortLink : link.url"
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="link.url"
@@ -184,6 +185,7 @@ function handleDialogCloseAutoFocus(event: Event) {
     :open="openDialogName === 'qr'"
     :data="shortLink"
     :image="icon"
+    :target="link.url"
     @update:open="updateDialog('qr', $event)"
     @close-auto-focus="handleDialogCloseAutoFocus"
   />

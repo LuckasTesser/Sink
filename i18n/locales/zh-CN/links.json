@@ -71,7 +71,8 @@
       "download_failed": "Could not generate the file",
       "low_contrast": "Low contrast: use a dark code on a light background, or phones may not read it.",
       "print_hint": "The 3D file has only solid shapes, without colors or background. The logo area stays empty. Your style is saved in this browser for the next links.",
-      "reset": "Reset style"
+      "reset": "Reset style",
+      "logo_template": "Use {name} icon"
     },
     "expired": "已过期",
     "unsafe": "不安全链接",
@@ -220,6 +221,68 @@
     "create_failed": "创建链接失败",
     "ai_slug_failed": "AI 生成短链失败",
     "ai_og_failed": "生成 AI OpenGraph 失败",
-    "ai_og_success": "成功生成 AI OpenGraph"
+    "ai_og_success": "成功生成 AI OpenGraph",
+    "template": {
+      "title": "Link type",
+      "type": {
+        "google": "Google",
+        "pix": "Pix",
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "link": "Other"
+      },
+      "check": "Check",
+      "search": "Search “{query}” on {name}",
+      "google": {
+        "label": "Business on Google",
+        "placeholder": "Paste the Google Maps link or type the name",
+        "hint": "Whoever scans it goes straight to the review form.",
+        "searching": "Looking for the business…",
+        "missing": "No business found in this link. In Google Maps, open the business, tap Share and copy the link.",
+        "after_search": "Open the right business, tap Share, copy the link and paste it above."
+      },
+      "whatsapp": {
+        "phone": "Phone number with area code",
+        "message": "Ready message (optional)",
+        "message_placeholder": "Hi! I scanned your sign."
+      },
+      "profile": {
+        "label": "{name} profile",
+        "placeholder": "{'@'}profile or profile link",
+        "reviews": "Open the reviews directly",
+        "after_search": "Open the right profile, copy the {'@'} or the link and paste it above."
+      },
+      "pix": {
+        "type": "Key type",
+        "key_type": {
+          "cpf": "CPF",
+          "cnpj": "CNPJ",
+          "phone": "Phone",
+          "email": "Email",
+          "random": "Random"
+        },
+        "key": "Pix key",
+        "name": "Receiver name",
+        "city": "City",
+        "amount": "Amount (optional)",
+        "amount_placeholder": "Customer types it",
+        "description": "Description (optional)",
+        "any_amount": "The customer types the amount",
+        "test": "Copy Pix",
+        "copied": "Pix code copied. Paste it in your bank app and check the name before creating."
+      },
+      "error": {
+        "google": "Paste the Google Maps link of the business.",
+        "phone": "Check the number and include the area code.",
+        "profile": "Type only the profile {'@'} or paste its link.",
+        "pix_key": "This key does not match the selected type.",
+        "pix_name": "Enter the receiver name.",
+        "pix_city": "Enter the receiver city.",
+        "pix_amount": "Check the amount, such as 25.90."
+      }
+    }
   }
 }

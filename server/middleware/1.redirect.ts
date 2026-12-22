@@ -1,6 +1,7 @@
 import type { Link } from '#shared/schemas/link'
 import { parsePath, withQuery } from 'ufo'
 import { normalizeDomain } from '#shared/utils/domain'
+import { parsePixUrl, PIX_PATH } from '#shared/utils/pix'
 import { proxyLinkRequest } from '../services/link-proxy'
 
 const SOCIAL_BOTS = [
@@ -80,6 +81,11 @@ export default eventHandler(async (event) => {
 
   if (event.path === '/' && homeURL)
     return sendRedirect(event, homeURL)
+
+  // Pix data is only shown through a stored link. Rendering it from this address would let
+  // anyone craft a payment page on this domain.
+  if (`/${slug}` === PIX_PATH)
+    return sendRedirect(event, homeURL || '/')
 
   const { notFoundRedirect } = useRuntimeConfig(event)
   // Bypass redirect check for notFoundRedirect path to prevent infinite loop
@@ -221,6 +227,12 @@ export default eventHandler(async (event) => {
         setHeader(event, 'X-Robots-Tag', 'noindex, nofollow')
         return sendNoStoreHtml(generateNoOgHtml())
       }
+
+      // Read the stored URL, never the one merged with visitor query parameters, which could
+      // replace the receiver's key.
+      const pix = new URL(link.url).host === getRequestHost(event) ? parsePixUrl(link.url) : undefined
+      if (pix)
+        return sendNoStoreHtml(generatePixHtml(pix, { favicon: link.favicon }))
 
       if (deviceRedirectUrl) {
         if (redirectNoStore)

@@ -2,8 +2,10 @@
 withDefaults(defineProps<{
   data: string
   image?: string
+  target?: string
 }>(), {
   image: '',
+  target: '',
 })
 
 const emit = defineEmits<{
@@ -20,6 +22,6 @@ const open = defineModel<boolean>('open', { default: false })
     content-class="md:max-w-3xl"
     @close-auto-focus="emit('closeAutoFocus', $event)"
   >
-    <DashboardLinksQRCode :data="data" :image="image" />
+    <DashboardLinksQRCode :data="data" :image="image" :target="target" />
   </ResponsiveModal>
 </template>

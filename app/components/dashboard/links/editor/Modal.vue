@@ -22,6 +22,12 @@ const isSubmitting = shallowRef(false)
 const isDirty = shallowRef(false)
 const discardDialogOpen = shallowRef(false)
 const pendingLink = shallowRef<DashboardLink | null>(null)
+const createdLink = shallowRef<DashboardLink | null>(null)
+const qrOpen = shallowRef(false)
+const requestUrl = useRequestURL()
+const createdShortLink = computed(() => createdLink.value
+  ? `${requestUrl.protocol}//${createdLink.value.domain || requestUrl.host}/${createdLink.value.slug}`
+  : '')
 const discardIntent = shallowRef<'close' | 'navigate' | null>(null)
 let resolveRouteLeave: ((allow: boolean) => void) | null = null
 
@@ -124,6 +130,13 @@ function handleCloseAutoFocus(event: Event) {
   const operation = isEdit ? 'edit' : 'create'
   linksSearchStore.syncLink(link, operation)
   linksStore.notifyLinkUpdate(link, operation)
+
+  // A new link is almost always printed next, so go straight to its QR code.
+  if (!isEdit) {
+    event.preventDefault()
+    createdLink.value = link
+    qrOpen.value = true
+  }
 }
 </script>
 
@@ -180,6 +193,13 @@ function handleCloseAutoFocus(event: Event) {
       </Button>
     </template>
   </ResponsiveModal>
+
+  <DashboardLinksQRCodeDialog
+    v-if="createdLink"
+    v-model:open="qrOpen"
+    :data="createdShortLink"
+    :target="createdLink.url"
+  />
 
   <DashboardLinksEditorDiscardChangesDialog
     v-model:open="discardDialogOpen"

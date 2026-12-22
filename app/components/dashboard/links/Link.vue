@@ -2,6 +2,7 @@
 import type { DashboardLink } from '@/types/dashboard-links'
 import { CalendarPlus2, Flame, Hourglass, MousePointerClick, ShieldAlert, Users } from '@lucide/vue'
 import { parseURL } from 'ufo'
+import { parsePixUrl } from '#shared/utils/pix'
 
 const props = defineProps<{
   link: DashboardLink
@@ -48,6 +49,7 @@ const linkIcon = computed(() => {
   const targetHost = getLinkHost(props.link.url)
   return targetHost ? `https://favicon.domain.pizza/${targetHost}?large=true` : '/icon.png'
 })
+const pix = computed(() => parsePixUrl(props.link.url))
 const isExpired = computed(() => Boolean(props.link.expiration && props.link.expiration <= Math.floor(Date.now() / 1000)))
 const noteText = computed(() => props.link.comment?.trim() ?? '')
 const noteTitle = computed(() => noteText.value.split('\n')[0]?.trim() ?? '')
@@ -172,7 +174,7 @@ function handleTitleFocus(event: FocusEvent) {
         />
       </div>
       <p class="truncate text-sm" :title="link.url">
-        {{ link.url }}
+        {{ noteTitle || (pix ? `Pix · ${pix.name}` : link.url) }}
       </p>
       <div class="mt-auto flex flex-col space-y-3">
         <div

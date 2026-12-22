@@ -71,7 +71,8 @@
       "download_failed": "Não foi possível gerar o arquivo",
       "low_contrast": "Pouco contraste: use código escuro em fundo claro, ou os celulares podem não ler.",
       "print_hint": "O arquivo 3D tem só formas sólidas, sem cores nem fundo. O espaço do logo fica vazio. Seu estilo fica salvo neste navegador para os próximos links.",
-      "reset": "Voltar ao padrão"
+      "reset": "Voltar ao padrão",
+      "logo_template": "Usar ícone do {name}"
     },
     "expired": "Expirado",
     "unsafe": "Link não seguro",
@@ -113,7 +114,7 @@
       "url_required": "A URL é obrigatória.",
       "url_invalid": "O formato da URL é inválido. Insira uma URL completa, como https://example.com.",
       "url_too_long": "A URL tem {length} caracteres, mas o limite é {max}.",
-      "slug": "Slug",
+      "slug": "Código do link",
       "domain_label": "Domínio",
       "domain_description": "Restrinja este link curto a um único domínio ou deixe-o ativo em todos os domínios.",
       "domain_all": "Todos os domínios",
@@ -220,6 +221,68 @@
     "create_failed": "Falha ao criar link",
     "ai_slug_failed": "Falha ao gerar slug via IA",
     "ai_og_failed": "Falha ao gerar OpenGraph da IA",
-    "ai_og_success": "OpenGraph da IA gerado com sucesso"
+    "ai_og_success": "OpenGraph da IA gerado com sucesso",
+    "template": {
+      "title": "Tipo de link",
+      "type": {
+        "google": "Google",
+        "pix": "Pix",
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "link": "Outro"
+      },
+      "check": "Conferir",
+      "search": "Procurar “{query}” no {name}",
+      "google": {
+        "label": "Empresa no Google",
+        "placeholder": "Link do Google Maps ou nome",
+        "hint": "Quem escanear cai direto na tela de avaliar a empresa.",
+        "searching": "Procurando a empresa…",
+        "missing": "Não achei a empresa nesse link. No Google Maps, abra a empresa, toque em Compartilhar e copie o link.",
+        "after_search": "Abra a empresa certa, toque em Compartilhar, copie o link e cole acima."
+      },
+      "whatsapp": {
+        "phone": "Número com DDD",
+        "message": "Mensagem pronta (opcional)",
+        "message_placeholder": "Olá! Vim pela plaquinha."
+      },
+      "profile": {
+        "label": "Perfil do {name}",
+        "placeholder": "{'@'}perfil ou link do perfil",
+        "reviews": "Abrir direto nas avaliações",
+        "after_search": "Abra o perfil certo, copie o {'@'} ou o link e cole acima."
+      },
+      "pix": {
+        "type": "Tipo de chave",
+        "key_type": {
+          "cpf": "CPF",
+          "cnpj": "CNPJ",
+          "phone": "Celular",
+          "email": "E-mail",
+          "random": "Aleatória"
+        },
+        "key": "Chave Pix",
+        "name": "Nome de quem recebe",
+        "city": "Cidade",
+        "amount": "Valor (opcional)",
+        "amount_placeholder": "Cliente digita",
+        "description": "Descrição (opcional)",
+        "any_amount": "O cliente digita o valor",
+        "test": "Copiar Pix",
+        "copied": "Código Pix copiado. Cole no app do banco e confira o nome antes de criar."
+      },
+      "error": {
+        "google": "Cole o link da empresa no Google Maps.",
+        "phone": "Confira o número. Use DDD, como (11) 98765-4321.",
+        "profile": "Digite só o {'@'} do perfil ou cole o link dele.",
+        "pix_key": "Essa chave não confere com o tipo escolhido.",
+        "pix_name": "Preencha o nome de quem recebe.",
+        "pix_city": "Preencha a cidade de quem recebe.",
+        "pix_amount": "Confira o valor, como 25,90."
+      }
+    }
   }
 }

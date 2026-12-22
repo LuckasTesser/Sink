@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { AcceptableValue } from 'reka-ui'
+import type { LinkTemplateType } from '#shared/utils/link-templates'
 import type { DashboardLink } from '@/types/dashboard-links'
 import { ExternalLink, Shuffle, Sparkles } from '@lucide/vue'
 import { useForm } from '@tanstack/vue-form'
@@ -8,6 +9,7 @@ import { toast } from 'vue-sonner'
 import { z } from 'zod'
 import { MAX_URL_LENGTH, nanoid, SlugSchema } from '#shared/schemas/link'
 import { parseConfiguredDomains } from '#shared/utils/domain'
+import { parseTemplateUrl } from '#shared/utils/link-templates'
 
 const props = defineProps<{
   link: Partial<DashboardLink>
@@ -86,6 +88,22 @@ function makeUrlValidator(optional: boolean) {
 
 const validateUrl = makeUrlValidator(false)
 const validateOptionalUrl = makeUrlValidator(true)
+
+const templateType = ref<LinkTemplateType>(props.link.url ? parseTemplateUrl(props.link.url).type : 'google')
+let suggestedComment = ''
+
+function applyTemplateUrl(url: string) {
+  form.setFieldValue('url', url)
+  form.setFieldMeta('url', meta => ({ ...meta, errorMap: {} }))
+}
+
+/** Names the new link after its destination until the user writes a comment. */
+function suggestComment(comment: string) {
+  if (props.isEdit || (form.getFieldValue('comment') ?? '') !== suggestedComment)
+    return
+  suggestedComment = comment
+  form.setFieldValue('comment', comment)
+}
 
 const utmBuilderOpen = ref(false)
 const advancedSections = ref<string[]>([])
@@ -214,7 +232,7 @@ async function submitForm() {
 
   await nextTick()
   const firstError = firstInvalidField
-    ? document.getElementById(`${props.formId}-${firstInvalidField}`)
+    ? document.getElementById(`${props.formId}-${firstInvalidField === 'url' && templateType.value !== 'link' ? 'template' : firstInvalidField}`)
     : null
   firstError?.scrollIntoView({ block: 'center' })
   firstError?.focus({ preventScroll: true })
@@ -252,7 +270,16 @@ defineExpose({ initializeRandomSlug })
           name="url"
           :validators="{ onBlur: validateUrl, onSubmit: validateUrl }"
         >
-          <Field :data-invalid="isInvalid(field)">
+          <DashboardLinksEditorTemplateForm
+            v-model:type="templateType"
+            :id-prefix="formId"
+            :url="field.state.value"
+            :is-edit="isEdit"
+            :invalid="isInvalid(field)"
+            @update:url="applyTemplateUrl"
+            @suggest-comment="suggestComment"
+          />
+          <Field v-if="templateType === 'link'" :data-invalid="isInvalid(field)">
             <div class="flex items-center justify-between">
               <FieldLabel :for="`${formId}-${field.name}`">
                 {{ $t('links.form.url') }}
