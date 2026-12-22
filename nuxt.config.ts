@@ -48,7 +48,7 @@ export default defineNuxtConfig({
       slugDefaultLength: '6',
       kvBatchLimit: '50',
       maxUrlLength: '16384',
-      homeURL: process.env.NUXT_HOME_URL || '',
+      homeURL: process.env.NUXT_HOME_URL || '/dashboard/links',
       domains: '',
       linkProxyEnabled: false,
     },
