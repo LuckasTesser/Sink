@@ -3,7 +3,7 @@ import type { LinkTemplateType, LinkTemplateValues } from '#shared/utils/link-te
 import { Copy, ExternalLink, Loader2, MapPin, Search } from '@lucide/vue'
 import { useClipboard, useDebounceFn } from '@vueuse/core'
 import { toast } from 'vue-sonner'
-import { findUrl } from '#shared/utils/google-place'
+import { findUrl, parseGooglePlace } from '#shared/utils/google-place'
 import {
   buildTemplateUrl,
   getPixData,
@@ -23,7 +23,6 @@ interface PlaceResult {
 const props = defineProps<{
   idPrefix: string
   url: string
-  isEdit: boolean
   invalid: boolean
 }>()
 
@@ -45,6 +44,7 @@ const placeName = shallowRef('')
 const placePending = shallowRef(false)
 const placeMissing = shallowRef(false)
 let placeGeneration = 0
+let selectedPlace: PlaceResult | undefined
 
 const result = computed(() => type.value === 'link'
   ? { url: props.url }
@@ -89,9 +89,9 @@ watch(() => result.value.url, (url) => {
     emit('update:url', url)
 })
 
-watch(headline, (value) => {
-  if (value)
-    emit('suggestComment', `${typeLabel.value} · ${value}`)
+watch([() => result.value.url, headline], ([url, name]) => {
+  if (type.value !== 'link' && url)
+    emit('suggestComment', name ? `${typeLabel.value} · ${name}` : typeLabel.value)
 })
 
 const findPlace = useDebounceFn(async (query: string, generation: number) => {
@@ -130,9 +130,8 @@ watch(() => values.google, (value) => {
   placeMissing.value = false
   placePending.value = false
   if (result.value.url) {
-    const name = decodeURIComponent(/\/maps\/place\/([^/@?]+)/.exec(value)?.[1] ?? '').replaceAll('+', ' ')
-    if (name)
-      placeName.value = name
+    if (value !== selectedPlace?.placeId)
+      placeName.value = parseGooglePlace(value)?.name ?? ''
     return
   }
   placeName.value = ''
@@ -141,6 +140,7 @@ watch(() => values.google, (value) => {
 })
 
 function selectPlace(place: PlaceResult) {
+  selectedPlace = place
   placeName.value = place.name
   values.google = place.placeId
 }
@@ -151,6 +151,8 @@ function selectType(value: LinkTemplateType) {
   type.value = value
   // Never leave the previous destination behind a different kind of link.
   emit('update:url', value === 'link' ? '' : result.value.url)
+  if (value === 'link')
+    emit('suggestComment', '')
 }
 
 async function copyPix() {

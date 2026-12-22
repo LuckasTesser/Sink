@@ -90,16 +90,22 @@ const validateUrl = makeUrlValidator(false)
 const validateOptionalUrl = makeUrlValidator(true)
 
 const templateType = ref<LinkTemplateType>(props.link.url ? parseTemplateUrl(props.link.url).type : 'google')
-let suggestedComment = ''
+// An edited link may still carry the name it received automatically; keep it in sync too.
+let suggestedComment = isAutomaticComment(props.link.comment ?? '') ? props.link.comment ?? '' : ''
+
+function isAutomaticComment(comment: string) {
+  const label = t(`links.template.type.${templateType.value}`)
+  return templateType.value !== 'link' && !comment.includes('\n') && (comment === label || comment.startsWith(`${label} · `))
+}
 
 function applyTemplateUrl(url: string) {
   form.setFieldValue('url', url)
   form.setFieldMeta('url', meta => ({ ...meta, errorMap: {} }))
 }
 
-/** Names the new link after its destination until the user writes a comment. */
+/** Names the link after its destination until the user writes a comment. */
 function suggestComment(comment: string) {
-  if (props.isEdit || (form.getFieldValue('comment') ?? '') !== suggestedComment)
+  if ((form.getFieldValue('comment') ?? '') !== suggestedComment)
     return
   suggestedComment = comment
   form.setFieldValue('comment', comment)
@@ -274,7 +280,6 @@ defineExpose({ initializeRandomSlug })
             v-model:type="templateType"
             :id-prefix="formId"
             :url="field.state.value"
-            :is-edit="isEdit"
             :invalid="isInvalid(field)"
             @update:url="applyTemplateUrl"
             @suggest-comment="suggestComment"
