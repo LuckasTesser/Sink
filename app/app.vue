@@ -7,7 +7,7 @@ const localeHead = useLocaleHead()
 const colorMode = useColorMode()
 
 useSeoMeta({
-  title: `${title} - Link Shortener with Analytics`,
+  title: `${title} - Links e QR Codes`,
   description,
   ogType: 'website',
   ogTitle: title,
@@ -35,7 +35,7 @@ useHead(() => ({
   link: [
     {
       rel: 'canonical',
-      href: computed(() => `https://sink.cool${route.path}`),
+      href: computed(() => `https://qr.tesser.dev${route.path}`),
     },
     {
       rel: 'icon',

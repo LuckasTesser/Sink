@@ -62,7 +62,7 @@ const settingsItems = computed<NavItem[]>(() => [
                 "
               >
                 <img
-                  src="/sink.png"
+                  src="/3dtesser-icon.svg"
                   alt=""
                   width="32"
                   height="32"

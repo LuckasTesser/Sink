@@ -8,20 +8,15 @@
         "twitter": "Twitter",
         "mastodon": "Mastodon",
         "github": "GitHub"
-      }
+      },
+      "credit": "Based on Sink (AGPL-3.0) · Source code"
     },
     "header": {
-      "select_language": "Sprache auswählen",
-      "toggle_menu_aria_label": "Menü ein- oder ausblenden"
+      "select_language": "Sprache auswählen"
     },
     "links": {
-      "documentation": "Dokumentation",
-      "api_reference": "API-Referenz",
-      "documentation_aria_label": "Sink-Dokumentation öffnen (wird in einem neuen Tab geöffnet)",
-      "resources_aria_label": "Ressourcen",
       "skip_to_content": "Zum Hauptinhalt springen",
-      "home_aria_label": "Startseite",
-      "github_aria_label": "Sink auf GitHub"
+      "home_aria_label": "Startseite"
     }
   },
   "nav": {
@@ -37,10 +32,8 @@
     "settings": "Einstellungen",
     "import": "Importieren",
     "export": "Exportieren",
-    "coffee": "Kauf mir einen Kaffee",
     "github": "GitHub",
     "releases": "Versionen",
-    "stars": "Stars",
-    "update": "Neue Version {version} verfügbar (aktuell: {current})"
+    "stars": "Stars"
   }
 }

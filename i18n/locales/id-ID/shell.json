@@ -8,20 +8,15 @@
         "twitter": "Twitter",
         "mastodon": "Mastodon",
         "github": "GitHub"
-      }
+      },
+      "credit": "Based on Sink (AGPL-3.0) · Source code"
     },
     "header": {
-      "select_language": "Pilih Bahasa",
-      "toggle_menu_aria_label": "Buka atau tutup menu"
+      "select_language": "Pilih Bahasa"
     },
     "links": {
-      "documentation": "Dokumentasi",
-      "api_reference": "Referensi API",
-      "documentation_aria_label": "Buka dokumentasi Sink (terbuka di tab baru)",
-      "resources_aria_label": "Sumber daya",
       "skip_to_content": "Lompat ke konten utama",
-      "home_aria_label": "Beranda",
-      "github_aria_label": "Sink di GitHub"
+      "home_aria_label": "Beranda"
     }
   },
   "nav": {
@@ -37,10 +32,8 @@
     "settings": "Pengaturan",
     "import": "Impor",
     "export": "Ekspor",
-    "coffee": "Traktir Kopi",
     "github": "GitHub",
     "releases": "Rilis",
-    "stars": "Bintang",
-    "update": "Versi baru {version} tersedia (saat ini: {current})"
+    "stars": "Bintang"
   }
 }

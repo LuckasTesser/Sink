@@ -164,7 +164,7 @@ export function useLinkImport(options: UseLinkImportOptions = {}) {
       exportedAt: new Date().toISOString(),
       count: links.length,
       links,
-    }, createExportFilename(`sink-import-${filename}`, 'json'))
+    }, createExportFilename(`3dtesser-import-${filename}`, 'json'))
   }
 
   function downloadSuccessItems() {

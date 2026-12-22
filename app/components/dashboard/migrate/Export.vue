@@ -58,7 +58,7 @@ async function handleExport(status: 'all' | 'active' | 'expired') {
       links: allLinks,
     }
 
-    saveAsJson(exportData, createExportFilename('sink-links', 'json'))
+    saveAsJson(exportData, createExportFilename('3dtesser-links', 'json'))
 
     toast.success(t('migrate.export.success'))
   }
