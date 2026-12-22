@@ -17,6 +17,7 @@ const open = defineModel<boolean>('open', { default: false })
   <ResponsiveModal
     v-model:open="open"
     :title="$t('links.download_qr_code')"
+    content-class="md:max-w-3xl"
     @close-auto-focus="emit('closeAutoFocus', $event)"
   >
     <DashboardLinksQRCode :data="data" :image="image" />

@@ -108,25 +108,14 @@ function handleDialogCloseAutoFocus(event: Event) {
 
     <Tooltip v-if="isDesktop">
       <TooltipTrigger as-child>
-        <span class="inline-flex">
-          <Popover>
-            <PopoverTrigger as-child>
-              <Button
-                variant="ghost"
-                size="icon"
-                :aria-label="$t('links.download_qr_code')"
-              >
-                <QrCode aria-hidden="true" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent>
-              <DashboardLinksQRCode
-                :data="shortLink"
-                :image="icon"
-              />
-            </PopoverContent>
-          </Popover>
-        </span>
+        <Button
+          variant="ghost"
+          size="icon"
+          :aria-label="$t('links.download_qr_code')"
+          @click="openDialog('qr')"
+        >
+          <QrCode aria-hidden="true" />
+        </Button>
       </TooltipTrigger>
       <TooltipContent>{{ $t('links.download_qr_code') }}</TooltipContent>
     </Tooltip>
